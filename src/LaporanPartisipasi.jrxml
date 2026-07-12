@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="groovy" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="d4e68c1f-ff13-4137-8c35-f32ea657761a">
+	<property name="ireport.zoom" value="1.1000000000000005"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString>
+		<![CDATA[SELECT
+     topik.`id_kegiatan` AS topik_id_kegiatan,
+     topik.`nama` AS topik_nama,
+     topik.`deskripsi` AS topik_deskripsi,
+     topik.`kategori` AS topik_kategori,
+     topik.`sasaran` AS topik_sasaran,
+     topik.`id_petugas` AS topik_id_petugas,
+     topik.`status` AS topik_status,
+     anggota.`id` AS anggota_id,
+     anggota.`nik` AS anggota_nik,
+     anggota.`nama` AS anggota_nama,
+     anggota.`jk` AS anggota_jk,
+     anggota.`usia` AS anggota_usia,
+     anggota.`alamat` AS anggota_alamat,
+     anggota.`no_hp` AS anggota_no_hp,
+     kegiatan.`id_kegiatan` AS kegiatan_id_kegiatan,
+     kegiatan.`target` AS kegiatan_target,
+     kegiatan.`catatan` AS kegiatan_catatan,
+     petugas.`id_petugas` AS petugas_id_petugas,
+     petugas.`nama` AS petugas_nama,
+     petugas.`usia` AS petugas_usia,
+     petugas.`jabatan` AS petugas_jabatan
+FROM
+     `topik` topik INNER JOIN `kegiatan` kegiatan ON topik.`id_kegiatan` = kegiatan.`id_kegiatan`
+     INNER JOIN `petugas` petugas ON topik.`id_petugas` = petugas.`id_petugas`,
+     `anggota` anggota]]>
+	</queryString>
+	<field name="topik_id_kegiatan" class="java.lang.Integer"/>
+	<field name="topik_nama" class="java.lang.String"/>
+	<field name="topik_deskripsi" class="java.lang.String"/>
+	<field name="topik_kategori" class="java.lang.String"/>
+	<field name="topik_sasaran" class="java.lang.String"/>
+	<field name="topik_id_petugas" class="java.lang.Integer"/>
+	<field name="topik_status" class="java.lang.String"/>
+	<field name="anggota_id" class="java.lang.Integer"/>
+	<field name="anggota_nik" class="java.lang.Long"/>
+	<field name="anggota_nama" class="java.lang.String"/>
+	<field name="anggota_jk" class="java.lang.String"/>
+	<field name="anggota_usia" class="java.sql.Date"/>
+	<field name="anggota_alamat" class="java.lang.String"/>
+	<field name="anggota_no_hp" class="java.lang.String"/>
+	<field name="kegiatan_id_kegiatan" class="java.lang.Integer"/>
+	<field name="kegiatan_target" class="java.lang.Integer"/>
+	<field name="kegiatan_catatan" class="java.lang.String"/>
+	<field name="petugas_id_petugas" class="java.lang.Integer"/>
+	<field name="petugas_nama" class="java.lang.String"/>
+	<field name="petugas_usia" class="java.sql.Date"/>
+	<field name="petugas_jabatan" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="93" splitType="Stretch">
+			<image>
+				<reportElement uuid="e7065052-1653-4965-8cba-a096cf374fc8" x="0" y="0" width="138" height="79"/>
+				<imageExpression><![CDATA["C:\\Users\\sandr\\Documents\\NetBeansProjects\\kerjaDanKelompok\\src\\kerjadankelompok\\logo.jpeg"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement uuid="45cd3e6b-d336-460c-b46b-c84a90e25918" x="209" y="0" width="314" height="44"/>
+				<textElement>
+					<font fontName="Times New Roman" size="30" isBold="true"/>
+				</textElement>
+				<text><![CDATA[POSYANDU REMAJA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="163f1ce4-e86f-4484-9701-044d01e1a60b" x="262" y="44" width="230" height="20"/>
+				<textElement>
+					<font fontName="Times New Roman" size="14"/>
+				</textElement>
+				<text><![CDATA[Laporan Partisipasi Kegiatan Remaja]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="21" splitType="Stretch">
+			<staticText>
+				<reportElement uuid="f019c010-b893-4574-98fd-12528463b30a" mode="Opaque" x="-1" y="0" width="129" height="20" backcolor="#99CCFF"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[Nama Topik]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="921d3437-848f-49cb-a71f-dcc5221e7f23" mode="Opaque" x="557" y="0" width="100" height="20" backcolor="#99CCFF"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[Target]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="f5beaeef-cd26-444e-b64c-9ce6853fc4f1" mode="Opaque" x="128" y="0" width="264" height="20" backcolor="#99CCFF"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[Deskripsi]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="2b4da9d3-c89f-497d-bff9-2b5ba6e80fe9" mode="Opaque" x="657" y="0" width="145" height="20" backcolor="#99CCFF"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[Nama Petugas]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="8b4b7ec9-b681-450b-8f22-d455deadf687" mode="Opaque" x="392" y="0" width="165" height="20" backcolor="#99CCFF"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[Sasaran]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField>
+				<reportElement uuid="c9e8ec06-4d97-435e-acf4-0f67072f704f" x="0" y="0" width="128" height="20"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{topik_nama}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="b823a22f-6a53-4eaf-bd3a-fc511cdcd6a8" x="557" y="0" width="100" height="20"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{kegiatan_target}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="56dc4bce-eb71-402c-9e8d-b407e1dbe260" x="128" y="0" width="264" height="20"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{topik_deskripsi}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="ae67cb87-627b-4bd5-b018-6aea3c851f2d" x="657" y="0" width="145" height="20"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{petugas_nama}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="6ef3a516-d627-4075-bb52-9122d7a73791" x="392" y="0" width="165" height="20"/>
+				<box>
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{topik_sasaran}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="138" splitType="Stretch">
+			<textField pattern="MMMMM dd, yyyy">
+				<reportElement uuid="07a69a15-dd6f-4094-831c-733d028f4044" x="657" y="17" width="100" height="20"/>
+				<textElement/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="57e51f23-b7cc-4a91-948c-c0fa496b5ce1" x="614" y="17" width="43" height="20"/>
+				<textElement/>
+				<text><![CDATA[Jakarta, ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="560494bd-4c6f-47fd-8bab-7335ee196ff4" x="614" y="48" width="118" height="20"/>
+				<textElement/>
+				<text><![CDATA[Ketua Remaja Posyandu]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="560494bd-4c6f-47fd-8bab-7335ee196ff4" x="625" y="118" width="96" height="20"/>
+				<textElement/>
+				<text><![CDATA[Arel Setyo Nugroho]]></text>
+			</staticText>
+			<image>
+				<reportElement uuid="604d7109-aeca-408e-9418-8a31d3dbc7fb" x="625" y="63" width="132" height="55"/>
+				<imageExpression><![CDATA["C:\\Users\\sandr\\Documents\\NetBeansProjects\\kerjaDanKelompok\\src\\kerjadankelompok\\ttd_arel.jpeg"]]></imageExpression>
+			</image>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="2" splitType="Stretch"/>
+	</summary>
+</jasperReport>

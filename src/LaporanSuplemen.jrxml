@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="groovy" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="303f911e-7c14-4b77-ac54-a0f9c9a598f8">
+	<property name="ireport.zoom" value="1.4641000000000006"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT
+     anggota.`id` AS anggota_id,
+     anggota.`nik` AS anggota_nik,
+     anggota.`nama` AS anggota_nama,
+     anggota.`jk` AS anggota_jk,
+     anggota.`usia` AS anggota_usia,
+     anggota.`alamat` AS anggota_alamat,
+     anggota.`no_hp` AS anggota_no_hp,
+     suplemen.`id_obat` AS suplemen_id_obat,
+     suplemen.`nama_obat` AS suplemen_nama_obat,
+     suplemen.`kategori` AS suplemen_kategori,
+     suplemen.`jenis` AS suplemen_jenis,
+     suplemen.`jml_stok` AS suplemen_jml_stok,
+     suplemen.`id_petugas` AS suplemen_id_petugas,
+     trans_pemberian_suplemen.`id_anggota` AS trans_pemberian_suplemen_id_anggota,
+     trans_pemberian_suplemen.`id_obat` AS trans_pemberian_suplemen_id_obat,
+     trans_pemberian_suplemen.`obat` AS trans_pemberian_suplemen_obat,
+     trans_pemberian_suplemen.`sumber` AS trans_pemberian_suplemen_sumber,
+     trans_pemberian_suplemen.`keterangan` AS trans_pemberian_suplemen_keterangan,
+     trans_pemberian_suplemen.`tgl_pemeriksaan` AS trans_pemberian_suplemen_tgl_pemeriksaan
+FROM
+     `suplemen` suplemen INNER JOIN `trans_pemberian_suplemen` trans_pemberian_suplemen ON suplemen.`id_obat` = trans_pemberian_suplemen.`id_obat`
+     INNER JOIN `anggota` anggota ON trans_pemberian_suplemen.`id_anggota` = anggota.`id`]]>
+	</queryString>
+	<field name="anggota_id" class="java.lang.Integer"/>
+	<field name="anggota_nik" class="java.lang.Long"/>
+	<field name="anggota_nama" class="java.lang.String"/>
+	<field name="anggota_jk" class="java.lang.String"/>
+	<field name="anggota_usia" class="java.sql.Date"/>
+	<field name="anggota_alamat" class="java.lang.String"/>
+	<field name="anggota_no_hp" class="java.lang.String"/>
+	<field name="suplemen_id_obat" class="java.lang.Integer"/>
+	<field name="suplemen_nama_obat" class="java.lang.String"/>
+	<field name="suplemen_kategori" class="java.lang.String"/>
+	<field name="suplemen_jenis" class="java.lang.String"/>
+	<field name="suplemen_jml_stok" class="java.lang.Integer"/>
+	<field name="suplemen_id_petugas" class="java.lang.Integer"/>
+	<field name="trans_pemberian_suplemen_id_anggota" class="java.lang.Integer"/>
+	<field name="trans_pemberian_suplemen_id_obat" class="java.lang.Integer"/>
+	<field name="trans_pemberian_suplemen_obat" class="java.lang.Integer"/>
+	<field name="trans_pemberian_suplemen_sumber" class="java.lang.String"/>
+	<field name="trans_pemberian_suplemen_keterangan" class="java.lang.String"/>
+	<field name="trans_pemberian_suplemen_tgl_pemeriksaan" class="java.sql.Date"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="91" splitType="Stretch">
+			<image>
+				<reportElement uuid="e7065052-1653-4965-8cba-a096cf374fc8" x="41" y="0" width="138" height="79"/>
+				<imageExpression><![CDATA["C:\\Users\\sandr\\Documents\\NetBeansProjects\\kerjaDanKelompok\\src\\kerjadankelompok\\logo.jpeg"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement uuid="163f1ce4-e86f-4484-9701-044d01e1a60b" x="300" y="44" width="230" height="20"/>
+				<textElement textAlignment="Center">
+					<font fontName="Times New Roman" size="14"/>
+				</textElement>
+				<text><![CDATA[Laporan Pemberian Suplemen]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="45cd3e6b-d336-460c-b46b-c84a90e25918" x="250" y="0" width="314" height="44"/>
+				<textElement>
+					<font fontName="Times New Roman" size="30" isBold="true"/>
+				</textElement>
+				<text><![CDATA[POSYANDU REMAJA]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="20" splitType="Stretch">
+			<staticText>
+				<reportElement uuid="1ecad61c-7b3d-4afc-9ae0-bd5285c38676" mode="Opaque" x="0" y="0" width="172" height="20" backcolor="#66CCFF"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[Nama Anggota]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="4756845e-44ca-4ba0-9ca4-36436380d7ba" mode="Opaque" x="172" y="0" width="142" height="20" backcolor="#66CCFF"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[Nama Obat]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="12e5b08c-8303-4fd8-a6c6-c69e47f359de" mode="Opaque" x="314" y="0" width="139" height="20" backcolor="#66CCFF"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[Jumlah Obat yang diberikan]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="6295a7f6-d203-4ae8-9573-4a1d532495ec" mode="Opaque" x="453" y="0" width="223" height="20" backcolor="#66CCFF"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[Keterangan]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="52b502eb-5276-4c44-9f26-1a6a1368ff71" mode="Opaque" x="676" y="0" width="126" height="20" backcolor="#66CCFF"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[Tanggal Pemeriksaan]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField>
+				<reportElement uuid="a4ec4453-7631-4ed7-b123-b2289f907049" x="0" y="0" width="172" height="20"/>
+				<textElement/>
+				<textFieldExpression><![CDATA[$F{anggota_nama}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="6d0a1872-3023-4480-9cee-ef660474fcdb" x="172" y="0" width="142" height="20"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{suplemen_nama_obat}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="c47de9cf-4d64-405a-806c-da7512c76e11" x="314" y="0" width="139" height="20"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{trans_pemberian_suplemen_obat}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="1d7df0a0-eb20-4e64-a1c6-efe08b239606" x="472" y="0" width="204" height="20"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{trans_pemberian_suplemen_keterangan}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="5876f114-c4af-469b-9986-cd7d940c6d04" x="676" y="0" width="126" height="20"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{trans_pemberian_suplemen_tgl_pemeriksaan}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="144" splitType="Stretch">
+			<staticText>
+				<reportElement uuid="560494bd-4c6f-47fd-8bab-7335ee196ff4" x="627" y="108" width="96" height="20"/>
+				<textElement/>
+				<text><![CDATA[Arel Setyo Nugroho]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="57e51f23-b7cc-4a91-948c-c0fa496b5ce1" x="616" y="7" width="43" height="20"/>
+				<textElement/>
+				<text><![CDATA[Jakarta, ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="560494bd-4c6f-47fd-8bab-7335ee196ff4" x="616" y="38" width="118" height="20"/>
+				<textElement/>
+				<text><![CDATA[Ketua Remaja Posyandu]]></text>
+			</staticText>
+			<image>
+				<reportElement uuid="604d7109-aeca-408e-9418-8a31d3dbc7fb" x="627" y="53" width="132" height="55"/>
+				<imageExpression><![CDATA["C:\\Users\\sandr\\Documents\\NetBeansProjects\\kerjaDanKelompok\\src\\kerjadankelompok\\ttd_arel.jpeg"]]></imageExpression>
+			</image>
+			<textField pattern="MMMMM dd, yyyy">
+				<reportElement uuid="07a69a15-dd6f-4094-831c-733d028f4044" x="659" y="7" width="100" height="20"/>
+				<textElement/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

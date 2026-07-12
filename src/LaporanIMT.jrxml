@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="groovy" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="e4053da0-8ee9-45d4-920b-63d97e14ebbb">
+	<property name="ireport.zoom" value="1.1000000000000005"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT
+     anggota.`id` AS anggota_id,
+     anggota.`nik` AS anggota_nik,
+     anggota.`nama` AS anggota_nama,
+     anggota.`jk` AS anggota_jk,
+     anggota.`usia` AS anggota_usia,
+     anggota.`alamat` AS anggota_alamat,
+     anggota.`no_hp` AS anggota_no_hp,
+     imt.`id_anggota` AS imt_id_anggota,
+     imt.`berat_badan` AS imt_berat_badan,
+     imt.`tinggi_badan` AS imt_tinggi_badan,
+     imt.`keterangan` AS imt_keterangan,
+     imt.`tgl_pemeriksaan` AS imt_tgl_pemeriksaan,
+     trans_fisik_gizi.`id_anggota` AS trans_fisik_gizi_id_anggota,
+     trans_fisik_gizi.`lingkar_lengan_atas` AS trans_fisik_gizi_lingkar_lengan_atas,
+     trans_fisik_gizi.`lingkar_kepala` AS trans_fisik_gizi_lingkar_kepala,
+     trans_fisik_gizi.`tekanan_darah` AS trans_fisik_gizi_tekanan_darah,
+     trans_fisik_gizi.`tgl_pemeriksaan` AS trans_fisik_gizi_tgl_pemeriksaan
+FROM
+     `anggota` anggota INNER JOIN `imt` imt ON anggota.`id` = imt.`id_anggota`
+     INNER JOIN `trans_fisik_gizi` trans_fisik_gizi ON imt.`id_anggota` = trans_fisik_gizi.`id_anggota`]]>
+	</queryString>
+	<field name="anggota_id" class="java.lang.Integer"/>
+	<field name="anggota_nik" class="java.lang.Long"/>
+	<field name="anggota_nama" class="java.lang.String"/>
+	<field name="anggota_jk" class="java.lang.String"/>
+	<field name="anggota_usia" class="java.sql.Date"/>
+	<field name="anggota_alamat" class="java.lang.String"/>
+	<field name="anggota_no_hp" class="java.lang.String"/>
+	<field name="imt_berat_badan" class="java.lang.Integer"/>
+	<field name="imt_tinggi_badan" class="java.lang.Integer"/>
+	<field name="trans_fisik_gizi_lingkar_lengan_atas" class="java.lang.Integer"/>
+	<field name="trans_fisik_gizi_lingkar_kepala" class="java.lang.Integer"/>
+	<field name="trans_fisik_gizi_tekanan_darah" class="java.lang.Integer"/>
+	<field name="imt_keterangan" class="java.lang.String"/>
+	<field name="trans_fisik_gizi_tgl_pemeriksaan" class="java.sql.Date"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch">
+			<image>
+				<reportElement uuid="e7065052-1653-4965-8cba-a096cf374fc8" x="31" y="0" width="138" height="79"/>
+				<imageExpression><![CDATA["C:\\Users\\sandr\\Documents\\NetBeansProjects\\kerjaDanKelompok\\src\\kerjadankelompok\\logo.jpeg"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement uuid="45cd3e6b-d336-460c-b46b-c84a90e25918" x="240" y="0" width="314" height="44"/>
+				<textElement>
+					<font fontName="Times New Roman" size="30" isBold="true"/>
+				</textElement>
+				<text><![CDATA[POSYANDU REMAJA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="163f1ce4-e86f-4484-9701-044d01e1a60b" x="293" y="44" width="230" height="20"/>
+				<textElement>
+					<font fontName="Times New Roman" size="14"/>
+				</textElement>
+				<text><![CDATA[Laporan Index Massa Tubuh (IMT)]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="21" splitType="Stretch">
+			<staticText>
+				<reportElement uuid="eb302387-eaaa-45f5-8767-f81b7d676023" x="0" y="0" width="152" height="20"/>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[Nama Anggota]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="b8162c10-f1d8-449e-9a2c-6ae2bfb5c5be" x="348" y="0" width="100" height="20"/>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[Tinggi Badan]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="c39e5281-a857-4a84-9538-ee7c50adfb38" x="691" y="0" width="111" height="20"/>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[Tanggal Pemeriksaan]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="8d261a11-4845-4bed-a101-3ecbba90368e" x="492" y="0" width="146" height="20"/>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[Keterangan]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="37a9e013-ae7e-4eab-a49b-410c3a783c2c" x="208" y="0" width="100" height="20"/>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[Berat Badan]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField>
+				<reportElement uuid="f23eeeb0-3a3e-49a3-a729-b88a129263c0" x="0" y="0" width="152" height="20"/>
+				<textElement/>
+				<textFieldExpression><![CDATA[$F{anggota_nama}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="c9a799f2-0659-4c72-9cf9-d282cf1d0133" x="348" y="0" width="100" height="20"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{imt_tinggi_badan}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="78862396-01b2-443a-be72-5af758e14929" x="691" y="0" width="111" height="20"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{trans_fisik_gizi_tgl_pemeriksaan}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="dc7055d4-5b73-4750-9bec-30abb145787b" x="492" y="0" width="146" height="20"/>
+				<textElement/>
+				<textFieldExpression><![CDATA[$F{imt_keterangan}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="f243bb6d-92a0-4b2a-b50c-1a691ead6e21" x="208" y="0" width="100" height="20"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{imt_berat_badan}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="122" splitType="Stretch">
+			<staticText>
+				<reportElement uuid="560494bd-4c6f-47fd-8bab-7335ee196ff4" x="614" y="32" width="118" height="20"/>
+				<textElement/>
+				<text><![CDATA[Ketua Remaja Posyandu]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="57e51f23-b7cc-4a91-948c-c0fa496b5ce1" x="614" y="1" width="43" height="20"/>
+				<textElement/>
+				<text><![CDATA[Jakarta, ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="560494bd-4c6f-47fd-8bab-7335ee196ff4" x="625" y="102" width="96" height="20"/>
+				<textElement/>
+				<text><![CDATA[Arel Setyo Nugroho]]></text>
+			</staticText>
+			<image>
+				<reportElement uuid="604d7109-aeca-408e-9418-8a31d3dbc7fb" x="625" y="47" width="132" height="55"/>
+				<imageExpression><![CDATA["C:\\Users\\sandr\\Documents\\NetBeansProjects\\kerjaDanKelompok\\src\\kerjadankelompok\\ttd_arel.jpeg"]]></imageExpression>
+			</image>
+			<textField pattern="MMMMM dd, yyyy">
+				<reportElement uuid="07a69a15-dd6f-4094-831c-733d028f4044" x="657" y="1" width="100" height="20"/>
+				<textElement/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>
